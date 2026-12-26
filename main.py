@@ -1,9 +1,13 @@
-numbers = [78, 82, 85, 88, 91]
+print("StatLens")
+text = input("Enter numbers separated by commas: ")
+
+numbers = []
+for item in text.split(","):
+    numbers.append(float(item))
 
 average = sum(numbers) / len(numbers)
 number_range = max(numbers) - min(numbers)
 
-print("StatLens")
 print("Numbers:", numbers)
 print("Count:", len(numbers))
 print("Minimum:", min(numbers))
