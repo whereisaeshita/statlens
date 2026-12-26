@@ -1,3 +1,6 @@
+import csv
+
+
 def get_average(numbers):
     return sum(numbers) / len(numbers)
 
@@ -62,17 +65,38 @@ def show_results(numbers):
         print("Need at least 4 numbers for quartiles and outliers.")
 
 
-print("StatLens")
-text = input("Enter numbers separated by commas: ")
+def clean_numbers(items):
+    numbers = []
+    skipped = []
+    for item in items:
+        item = item.strip()
+        try:
+            numbers.append(float(item))
+        except ValueError:
+            skipped.append(item)
+    return numbers, skipped
 
-numbers = []
-skipped = []
-for item in text.split(","):
-    item = item.strip()
-    try:
-        numbers.append(float(item))
-    except ValueError:
-        skipped.append(item)
+
+def read_column(file_name, column):
+    values = []
+    with open(file_name) as file:
+        for row in csv.DictReader(file):
+            values.append(row[column])
+    return values
+
+
+print("StatLens")
+choice = input("Type 1 to enter numbers or 2 to read a csv file: ")
+
+if choice == "2":
+    file_name = input("File name: ")
+    column = input("Column name: ")
+    items = read_column(file_name, column)
+else:
+    text = input("Enter numbers separated by commas: ")
+    items = text.split(",")
+
+numbers, skipped = clean_numbers(items)
 
 if skipped:
     print("Skipped:", skipped)
