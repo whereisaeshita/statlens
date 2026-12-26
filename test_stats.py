@@ -31,6 +31,13 @@ def test_clean_numbers():
     assert skipped == ["abc", "empty", "nan"]
 
 
+def test_spaces_after_commas(tmp_path):
+    file = tmp_path / "spaces.csv"
+    file.write_text("name, score\nA, 10\nB, 20\n")
+    assert get_columns(file) == ["name", "score"]
+    assert read_column(file, "score") == ["10", "20"]
+
+
 def test_sample_file():
     assert "exam_score" in get_columns("sample_data.csv")
     numbers, skipped = clean_numbers(read_column("sample_data.csv", "exam_score"))
