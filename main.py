@@ -1,3 +1,11 @@
+def get_median(numbers):
+    numbers = sorted(numbers)
+    middle = len(numbers) // 2
+    if len(numbers) % 2 == 1:
+        return numbers[middle]
+    return (numbers[middle - 1] + numbers[middle]) / 2
+
+
 print("StatLens")
 text = input("Enter numbers separated by commas: ")
 
@@ -18,13 +26,7 @@ if len(numbers) == 0:
 else:
     average = sum(numbers) / len(numbers)
     number_range = max(numbers) - min(numbers)
-
-    numbers.sort()
-    middle = len(numbers) // 2
-    if len(numbers) % 2 == 1:
-        median = numbers[middle]
-    else:
-        median = (numbers[middle - 1] + numbers[middle]) / 2
+    median = get_median(numbers)
 
     if len(numbers) > 1:
         total = 0
