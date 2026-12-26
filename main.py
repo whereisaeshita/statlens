@@ -114,7 +114,14 @@ while True:
         analyze(text.split(","))
     elif choice == "2":
         file_name = input("File name: ")
-        columns = get_columns(file_name)
+        try:
+            columns = get_columns(file_name)
+        except OSError:
+            print("Could not open that file.")
+            continue
+        if not columns:
+            print("The file is empty.")
+            continue
         print("Columns:", ", ".join(columns))
         column = input("Column name: ")
         if column in columns:
