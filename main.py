@@ -2,19 +2,25 @@ from stats import get_average, get_median, get_std_dev, get_quartiles, find_outl
 from reader import clean_numbers, get_columns, read_column
 
 
+def show_line(name, value):
+    print(f"{name:<20}{round(value, 2)}")
+
+
 def show_results(numbers):
-    print("Count:", len(numbers))
-    print("Minimum:", min(numbers))
-    print("Maximum:", max(numbers))
-    print("Range:", max(numbers) - min(numbers))
-    print("Average:", round(get_average(numbers), 2))
-    print("Median:", get_median(numbers))
-    print("Standard deviation:", round(get_std_dev(numbers), 2))
+    print("-" * 30)
+    show_line("Count", len(numbers))
+    show_line("Minimum", min(numbers))
+    show_line("Maximum", max(numbers))
+    show_line("Range", max(numbers) - min(numbers))
+    show_line("Average", get_average(numbers))
+    show_line("Median", get_median(numbers))
+    show_line("Standard deviation", get_std_dev(numbers))
 
     if len(numbers) >= 4:
         q1, q3 = get_quartiles(numbers)
-        print("Q1:", q1)
-        print("Q3:", q3)
+        show_line("Q1", q1)
+        show_line("Q3", q3)
+        print("-" * 30)
         outliers = find_outliers(numbers)
         if outliers:
             print("Outliers:", outliers)
