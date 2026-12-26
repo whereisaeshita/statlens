@@ -1,47 +1,7 @@
 import csv
 import math
 
-
-def get_average(numbers):
-    return sum(numbers) / len(numbers)
-
-
-def get_median(numbers):
-    numbers = sorted(numbers)
-    middle = len(numbers) // 2
-    if len(numbers) % 2 == 1:
-        return numbers[middle]
-    return (numbers[middle - 1] + numbers[middle]) / 2
-
-
-def get_std_dev(numbers):
-    if len(numbers) < 2:
-        return 0
-    average = get_average(numbers)
-    total = 0
-    for number in numbers:
-        total = total + (number - average) ** 2
-    return (total / (len(numbers) - 1)) ** 0.5
-
-
-def get_quartiles(numbers):
-    numbers = sorted(numbers)
-    half = len(numbers) // 2
-    q1 = get_median(numbers[:half])
-    q3 = get_median(numbers[-half:])
-    return q1, q3
-
-
-def find_outliers(numbers):
-    q1, q3 = get_quartiles(numbers)
-    iqr = q3 - q1
-    low = q1 - 1.5 * iqr
-    high = q3 + 1.5 * iqr
-    outliers = []
-    for number in numbers:
-        if number < low or number > high:
-            outliers.append(number)
-    return outliers
+from stats import get_average, get_median, get_std_dev, get_quartiles, find_outliers
 
 
 def show_results(numbers):
