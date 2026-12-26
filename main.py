@@ -44,3 +44,13 @@ else:
     print("Average:", average)
     print("Median:", median)
     print("Standard deviation:", round(std_dev, 2))
+
+    if len(numbers) >= 4:
+        sorted_numbers = sorted(numbers)
+        half = len(sorted_numbers) // 2
+        q1 = get_median(sorted_numbers[:half])
+        q3 = get_median(sorted_numbers[-half:])
+        print("Q1:", q1)
+        print("Q3:", q3)
+    else:
+        print("Need at least 4 numbers for quartiles.")
