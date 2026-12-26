@@ -1,4 +1,5 @@
 import csv
+import math
 
 
 def get_average(numbers):
@@ -74,8 +75,13 @@ def clean_numbers(items):
             continue
         item = item.strip()
         try:
-            numbers.append(float(item))
+            number = float(item)
         except ValueError:
+            skipped.append(item)
+            continue
+        if math.isfinite(number):
+            numbers.append(number)
+        else:
             skipped.append(item)
     return numbers, skipped
 
