@@ -2,42 +2,62 @@ from stats import get_average, get_median, get_std_dev, get_quartiles, find_outl
 from reader import clean_numbers, get_columns, read_column
 
 
-def show_line(name, value):
-    print(f"{name:<20}{round(value, 2)}")
+def make_line(name, value):
+    return f"{name:<20}{round(value, 2)}"
 
 
-def show_results(numbers):
-    print("-" * 30)
-    show_line("Count", len(numbers))
-    show_line("Minimum", min(numbers))
-    show_line("Maximum", max(numbers))
-    show_line("Range", max(numbers) - min(numbers))
-    show_line("Average", get_average(numbers))
-    show_line("Median", get_median(numbers))
-    show_line("Standard deviation", get_std_dev(numbers))
+def make_report(title, numbers):
+    lines = []
+    lines.append("Results for " + title)
+    lines.append("-" * 30)
+    lines.append(make_line("Count", len(numbers)))
+    lines.append(make_line("Minimum", min(numbers)))
+    lines.append(make_line("Maximum", max(numbers)))
+    lines.append(make_line("Range", max(numbers) - min(numbers)))
+    lines.append(make_line("Average", get_average(numbers)))
+    lines.append(make_line("Median", get_median(numbers)))
+    lines.append(make_line("Standard deviation", get_std_dev(numbers)))
 
     if len(numbers) >= 4:
         q1, q3 = get_quartiles(numbers)
-        show_line("Q1", q1)
-        show_line("Q3", q3)
-        print("-" * 30)
+        lines.append(make_line("Q1", q1))
+        lines.append(make_line("Q3", q3))
+        lines.append("-" * 30)
         outliers = find_outliers(numbers)
         if outliers:
-            print("Outliers:", outliers)
+            lines.append("Outliers: " + str(outliers))
         else:
-            print("No outliers found.")
+            lines.append("No outliers found.")
     else:
-        print("Need at least 4 numbers for quartiles and outliers.")
+        lines.append("Need at least 4 numbers for quartiles and outliers.")
+
+    return "\n".join(lines)
 
 
-def analyze(items):
+def save_report(report):
+    try:
+        with open("report.txt", "a", encoding="utf-8") as file:
+            file.write(report + "\n\n")
+        print("Saved to report.txt")
+    except OSError:
+        print("Could not save the report.")
+
+
+def analyze(title, items):
     numbers, skipped = clean_numbers(items)
     if skipped:
         print("Skipped:", skipped)
     if len(numbers) == 0:
         print("No valid numbers found.")
-    else:
-        show_results(numbers)
+        return
+
+    report = make_report(title, numbers)
+    print()
+    print(report)
+    print()
+    answer = input("Save this report? (y/n): ")
+    if answer.strip().lower() == "y":
+        save_report(report)
 
 
 print("StatLens")
@@ -47,13 +67,13 @@ while True:
     print("1. Enter numbers")
     print("2. Read a csv file")
     print("3. Exit")
-    choice = input("Choose an option: ")
+    choice = input("Choose an option: ").strip()
 
     if choice == "1":
         text = input("Enter numbers separated by commas: ")
-        analyze(text.split(","))
+        analyze("typed numbers", text.split(","))
     elif choice == "2":
-        file_name = input("File name: ")
+        file_name = input("File name: ").strip()
         try:
             columns = get_columns(file_name)
         except OSError:
@@ -63,9 +83,9 @@ while True:
             print("The file is empty.")
             continue
         print("Columns:", ", ".join(columns))
-        column = input("Column name: ")
+        column = input("Column name: ").strip()
         if column in columns:
-            analyze(read_column(file_name, column))
+            analyze(column, read_column(file_name, column))
         else:
             print("Column not found.")
     elif choice == "3":
