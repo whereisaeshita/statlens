@@ -26,6 +26,14 @@ else:
     else:
         median = (numbers[middle - 1] + numbers[middle]) / 2
 
+    if len(numbers) > 1:
+        total = 0
+        for number in numbers:
+            total = total + (number - average) ** 2
+        std_dev = (total / (len(numbers) - 1)) ** 0.5
+    else:
+        std_dev = 0
+
     print("Numbers:", numbers)
     print("Count:", len(numbers))
     print("Minimum:", min(numbers))
@@ -33,3 +41,4 @@ else:
     print("Range:", number_range)
     print("Average:", average)
     print("Median:", median)
+    print("Standard deviation:", round(std_dev, 2))
