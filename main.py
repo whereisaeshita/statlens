@@ -69,6 +69,9 @@ def clean_numbers(items):
     numbers = []
     skipped = []
     for item in items:
+        if item is None or item.strip() == "":
+            skipped.append("empty")
+            continue
         item = item.strip()
         try:
             numbers.append(float(item))
