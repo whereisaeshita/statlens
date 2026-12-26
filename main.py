@@ -77,6 +77,11 @@ def clean_numbers(items):
     return numbers, skipped
 
 
+def get_columns(file_name):
+    with open(file_name) as file:
+        return csv.DictReader(file).fieldnames
+
+
 def read_column(file_name, column):
     values = []
     with open(file_name) as file:
@@ -85,23 +90,39 @@ def read_column(file_name, column):
     return values
 
 
+def analyze(items):
+    numbers, skipped = clean_numbers(items)
+    if skipped:
+        print("Skipped:", skipped)
+    if len(numbers) == 0:
+        print("No valid numbers found.")
+    else:
+        show_results(numbers)
+
+
 print("StatLens")
-choice = input("Type 1 to enter numbers or 2 to read a csv file: ")
 
-if choice == "2":
-    file_name = input("File name: ")
-    column = input("Column name: ")
-    items = read_column(file_name, column)
-else:
-    text = input("Enter numbers separated by commas: ")
-    items = text.split(",")
+while True:
+    print()
+    print("1. Enter numbers")
+    print("2. Read a csv file")
+    print("3. Exit")
+    choice = input("Choose an option: ")
 
-numbers, skipped = clean_numbers(items)
-
-if skipped:
-    print("Skipped:", skipped)
-
-if len(numbers) == 0:
-    print("No valid numbers found.")
-else:
-    show_results(numbers)
+    if choice == "1":
+        text = input("Enter numbers separated by commas: ")
+        analyze(text.split(","))
+    elif choice == "2":
+        file_name = input("File name: ")
+        columns = get_columns(file_name)
+        print("Columns:", ", ".join(columns))
+        column = input("Column name: ")
+        if column in columns:
+            analyze(read_column(file_name, column))
+        else:
+            print("Column not found.")
+    elif choice == "3":
+        print("Bye!")
+        break
+    else:
+        print("Please choose 1, 2 or 3.")
