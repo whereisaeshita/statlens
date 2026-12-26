@@ -52,5 +52,18 @@ else:
         q3 = get_median(sorted_numbers[-half:])
         print("Q1:", q1)
         print("Q3:", q3)
+
+        iqr = q3 - q1
+        low = q1 - 1.5 * iqr
+        high = q3 + 1.5 * iqr
+        outliers = []
+        for number in numbers:
+            if number < low or number > high:
+                outliers.append(number)
+
+        if outliers:
+            print("Outliers:", outliers)
+        else:
+            print("No outliers found.")
     else:
-        print("Need at least 4 numbers for quartiles.")
+        print("Need at least 4 numbers for quartiles and outliers.")
